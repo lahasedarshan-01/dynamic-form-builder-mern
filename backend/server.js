@@ -1,6 +1,7 @@
 const express = require("express");
 const cors = require("cors");
 const formRoutes = require("./routes/formRoutes");
+const responseRoutes = require("./routes/responseRoutes");
 const connectDB = require("./config/db");
 
 require("dotenv").config();
@@ -16,6 +17,7 @@ app.use(express.json());
 
 // Routes
 app.use("/api/forms", formRoutes);
+app.use("/api/responses", responseRoutes);
 
 // Test Route
 app.get("/", (req, res) => {
